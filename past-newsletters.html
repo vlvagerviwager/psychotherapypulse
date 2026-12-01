@@ -50,26 +50,77 @@
             flex: 1;
         }
 
-        .site-nav {
+        .site-header {
             display: flex;
-            justify-content: center;
-            gap: 24px;
-            padding: 16px;
+            flex-direction: column;
+        }
+
+        .header-bar {
+            order: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 16px;
             background: #333;
         }
 
-        .nav-link {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            padding: 8px 12px;
-            border-radius: 4px;
-            transition: background 0.2s;
+        .header-bar .logo-link {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
         }
 
-        .nav-link:hover {
+        .header-bar .logo {
+            height: 44px;
+            width: auto;
+            max-width: 100%;
+            display: block;
+        }
+
+        .nav-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 44px;
+            height: 44px;
+            padding: 10px;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .nav-toggle-bar {
+            display: block;
+            width: 24px;
+            height: 2px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 2px;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .nav-toggle:hover {
             background: #4DAAAA;
+        }
+
+        .nav-toggle:focus-visible {
+            outline: 3px solid #FF9900;
+            outline-offset: 2px;
+        }
+
+        .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
         }
 
         .container {
@@ -78,27 +129,35 @@
             padding: 0 20px;
         }
 
-        header {
+        .site-nav {
+            order: 2;
+            display: none;
+            flex-direction: column;
+            background: #333;
+        }
+
+        .site-nav.open {
             display: flex;
-            justify-content: center;
         }
 
-        .logo {
-            max-width: 100%;
-            height: auto;
-            display: block;
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 14px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            transition: background 0.2s;
         }
 
-        @media (min-width: 768px) {
-            .logo {
-                max-width: 600px;
-            }
+        .nav-link:hover,
+        .nav-link:focus-visible {
+            background: #4DAAAA;
         }
 
-        @media (min-width: 1024px) {
-            .logo {
-                max-width: 700px;
-            }
+        .nav-link:focus-visible {
+            outline: 3px solid #FF9900;
+            outline-offset: -3px;
         }
 
         section {
@@ -200,8 +259,36 @@
         }
 
         @media (min-width: 768px) {
-            header {
+            .site-nav {
+                order: 1;
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                gap: 24px;
+                padding: 16px;
+                background: #333;
+            }
+
+            .nav-toggle {
+                display: none;
+            }
+
+            .header-bar {
+                order: 2;
+                justify-content: center;
+                background: transparent;
                 padding: 50px 30px 0;
+            }
+
+            .header-bar .logo {
+                height: auto;
+                max-width: 600px;
+            }
+
+            .nav-link {
+                padding: 8px 12px;
+                border-top: none;
+                border-radius: 4px;
             }
 
             section {
@@ -228,8 +315,12 @@
                 padding: 0 40px;
             }
 
-            header {
+            .header-bar {
                 padding: 60px 40px 0;
+            }
+
+            .header-bar .logo {
+                max-width: 700px;
             }
 
             section {
@@ -311,6 +402,12 @@
             .link-button:focus {
                 outline: 3px solid #FF9900;
                 outline-offset: 2px;
+            }
+        }
+
+        @media (max-width: 767px) and (prefers-color-scheme: dark) {
+            .header-bar {
+                background: #111;
             }
         }
 
@@ -473,17 +570,26 @@
     </style>
 </head>
 <body>
-    <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html" class="nav-link" aria-label="Home">Home</a>
-        <a href="index.html#about" class="nav-link" aria-label="About section">About</a>
-        <a href="index.html#faq" class="nav-link" aria-label="Frequently asked questions">FAQ</a>
-        <a href="past-newsletters.html" class="nav-link" aria-label="Past newsletters archive">Past Newsletters</a>
-        <a href="index.html#connect" class="nav-link" aria-label="Connect with us">Connect</a>
-        <a href="index.html#contact" class="nav-link" aria-label="Contact us">Contact</a>
-    </nav>
-    <header>
+    <header class="site-header">
         <h1>Psychotherapy Pulse - Past Newsletters</h1>
-        <a href="index.html"><img src="logo.png" alt="Psychotherapy Pulse Logo" class="logo" loading="eager"></a>
+        <div class="header-bar">
+            <a href="index.html" class="logo-link" aria-label="Psychotherapy Pulse home">
+                <img src="logo.png" alt="Psychotherapy Pulse Logo" class="logo" loading="eager">
+            </a>
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a href="index.html" class="nav-link" aria-label="Home">Home</a>
+            <a href="index.html#about" class="nav-link" aria-label="About section">About</a>
+            <a href="index.html#faq" class="nav-link" aria-label="Frequently asked questions">FAQ</a>
+            <a href="past-newsletters.html" class="nav-link" aria-label="Past newsletters archive">Past Newsletters</a>
+            <a href="index.html#connect" class="nav-link" aria-label="Connect with us">Connect</a>
+            <a href="index.html#contact" class="nav-link" aria-label="Contact us">Contact</a>
+        </nav>
     </header>
 
     <main>
@@ -630,6 +736,42 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        var navToggle = document.querySelector('.nav-toggle');
+        var siteNav = document.getElementById('site-nav');
+
+        function closeNav() {
+            if (!navToggle || !siteNav) return;
+            navToggle.setAttribute('aria-expanded', 'false');
+            siteNav.classList.remove('open');
+        }
+
+        if (navToggle && siteNav) {
+            navToggle.addEventListener('click', function() {
+                var isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+                navToggle.setAttribute('aria-expanded', String(!isOpen));
+                siteNav.classList.toggle('open');
+            });
+
+            siteNav.addEventListener('click', function(e) {
+                if (e.target.closest('.nav-link')) {
+                    closeNav();
+                }
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && siteNav.classList.contains('open')) {
+                    closeNav();
+                    navToggle.focus();
+                }
+            });
+
+            window.addEventListener('resize', function() {
+                if (window.innerWidth >= 768) {
+                    closeNav();
+                }
+            });
+        }
 
         function getContactEmail() {
             var a = "psychotherapypulse", b = "m87qg", c = "simplelogin", d = "com";
