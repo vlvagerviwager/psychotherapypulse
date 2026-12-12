@@ -292,7 +292,7 @@ a:hover {
 }
 
 .hero-links .divider {
-    color: var(--color-border);
+    color: inherit;
 }
 
 /* Sign-up form */
