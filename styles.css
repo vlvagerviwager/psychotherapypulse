@@ -567,7 +567,7 @@ details p a {
 }
 
 .connect-subscribe {
-    margin-top: 4px;
+    margin-top: 18px;
 }
 
 /* Contact form */
@@ -826,6 +826,10 @@ details p a {
 /* Footer */
 
 footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
     margin-top: auto;
     padding: 30px 20px;
     background: var(--color-header);
@@ -839,6 +843,32 @@ footer {
 footer p {
     max-width: 750px;
     margin: 0 auto;
+}
+
+.footer-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+.footer-social:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.footer-social:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.footer-social svg {
+    display: block;
 }
 
 /* Tablet and desktop */
