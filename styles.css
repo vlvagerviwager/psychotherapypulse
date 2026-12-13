@@ -289,6 +289,7 @@ a:hover {
 .hero-links a {
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+    white-space: nowrap;
 }
 
 .hero-links .divider {
@@ -526,7 +527,19 @@ details p a {
 }
 
 .author-body p:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
     margin-top: 10px;
+}
+
+.author-body .text-link {
+    white-space: nowrap;
+}
+
+.author-separator {
+    color: var(--color-muted);
 }
 
 /* Links list */
@@ -982,6 +995,11 @@ footer p {
 
     .logo {
         height: 38px;
+    }
+
+    .hero-links .divider,
+    .author-separator {
+        display: none;
     }
 }
 
