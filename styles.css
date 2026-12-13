@@ -251,6 +251,14 @@ a:hover {
     margin-top: 14px;
 }
 
+.section > p,
+.faq-list p,
+.issue-topics,
+.issue-detail .topic-list,
+.author-body p {
+    max-width: 65ch;
+}
+
 .eyebrow {
     color: var(--color-accent);
     font-size: 0.9rem;
