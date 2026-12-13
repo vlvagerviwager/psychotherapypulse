@@ -301,13 +301,18 @@
             <p class="form-intro">Send a message with the form below. It opens your email app with the message ready to send, which is useful if you use Outlook, Apple Mail, or another desktop mail app. If you use webmail such as Gmail, <button type="button" class="copy-email" id="copy-email">copy the email address</button> and write to me there.</p>
             <p class="form-status" id="copy-status" role="status" aria-live="polite"></p>
             <form id="contact-form" novalidate>
+                <p class="required-note">Fields marked <span aria-hidden="true">*</span> are required.</p>
+                <div class="form-errors" id="form-errors" role="alert" tabindex="-1" hidden>
+                    <p class="form-errors-heading">Check your message</p>
+                    <ul></ul>
+                </div>
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" maxlength="100" autocomplete="name">
 
-                <label for="email">Email</label>
+                <label for="email">Email <span class="required-marker" aria-hidden="true">*</span></label>
                 <input type="email" id="email" name="email" maxlength="320" required aria-required="true" autocomplete="email">
 
-                <label for="message">Message</label>
+                <label for="message">Message <span class="required-marker" aria-hidden="true">*</span></label>
                 <textarea id="message" name="message" maxlength="2000" required aria-required="true" aria-describedby="char-count-desc"></textarea>
                 <div class="char-count" id="char-count-desc"><span id="char-count">0</span> / 2000</div>
 
@@ -407,6 +412,30 @@
         if (form) {
             var messageInput = document.getElementById("message");
             var charCount = document.getElementById("char-count");
+            var formErrors = document.getElementById("form-errors");
+            var formErrorList = formErrors.querySelector("ul");
+
+            function setInvalid(fieldId, isInvalid) {
+                var field = document.getElementById(fieldId);
+                if (!field) return;
+                if (isInvalid) field.setAttribute("aria-invalid", "true");
+                else field.removeAttribute("aria-invalid");
+            }
+
+            function showErrors(errors) {
+                formErrorList.textContent = "";
+                errors.forEach(function (error) {
+                    var item = document.createElement("li");
+                    var link = document.createElement("a");
+                    link.href = "#" + error.field;
+                    link.textContent = error.message;
+                    item.appendChild(link);
+                    formErrorList.appendChild(item);
+                    setInvalid(error.field, true);
+                });
+                formErrors.hidden = false;
+                formErrors.focus();
+            }
 
             messageInput.addEventListener("input", function () {
                 var len = messageInput.value.length;
@@ -420,6 +449,10 @@
                 }
             });
 
+            form.addEventListener("input", function (e) {
+                if (e.target && e.target.id) setInvalid(e.target.id, false);
+            });
+
             form.addEventListener("submit", function (e) {
                 e.preventDefault();
                 var name = safeText(document.getElementById("name").value);
@@ -427,19 +460,26 @@
                 var message = safeText(messageInput.value);
                 var status = form.querySelector(".form-status");
 
+                setInvalid("name", false);
+                setInvalid("email", false);
+                setInvalid("message", false);
+                formErrors.hidden = true;
+                formErrorList.textContent = "";
+
                 var errors = [];
-                if (name.length > 100) errors.push("Name must be under 100 characters.");
+                if (name.length > 100) errors.push({ field: "name", message: "Name must be under 100 characters." });
 
-                if (!email) errors.push("Email is required.");
-                else if (!validateEmail(email)) errors.push("Please enter a valid email address.");
-                else if (email.length > 320) errors.push("Email must be under 320 characters.");
+                if (!email) errors.push({ field: "email", message: "Email is required." });
+                else if (!validateEmail(email)) errors.push({ field: "email", message: "Please enter a valid email address." });
+                else if (email.length > 320) errors.push({ field: "email", message: "Email must be under 320 characters." });
 
-                if (!message) errors.push("Message is required.");
-                else if (message.length > 2000) errors.push("Message must be under 2000 characters.");
+                if (!message) errors.push({ field: "message", message: "Message is required." });
+                else if (message.length > 2000) errors.push({ field: "message", message: "Message must be under 2000 characters." });
 
                 if (errors.length) {
-                    status.textContent = errors.join(" ");
-                    status.className = "form-status visible error";
+                    status.textContent = "";
+                    status.className = "form-status";
+                    showErrors(errors);
                     return;
                 }
 
@@ -450,8 +490,6 @@
 
                 status.textContent = "Your email app should open with the message ready to send. If it doesn't, use the copy option above.";
                 status.className = "form-status visible success";
-                form.reset();
-                charCount.textContent = "0";
             });
         }
     </script>
