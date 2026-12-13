@@ -728,12 +728,14 @@ details p a {
 
 .issue-title a {
     color: var(--color-accent);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 .issue-title a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--color-accent-strong);
+    text-decoration-thickness: 2px;
 }
 
 .issue-topics {
