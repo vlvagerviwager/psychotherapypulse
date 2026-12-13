@@ -161,6 +161,37 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <link rel="stylesheet" href="styles.css">
+    <noscript>
+        <style>
+            .nav-toggle {
+                display: none;
+            }
+
+            .site-nav {
+                display: flex;
+                width: 100%;
+                flex-direction: column;
+                gap: 2px;
+                padding: 6px 0 2px;
+            }
+
+            @media (min-width: 768px) {
+                .site-nav {
+                    width: auto;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 4px;
+                    padding: 0;
+                }
+            }
+
+            #contact > .form-intro,
+            #contact > .form-status,
+            #contact #contact-form {
+                display: none;
+            }
+        </style>
+    </noscript>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -298,6 +329,9 @@
 
         <section class="section" id="contact" aria-labelledby="contact-heading">
             <h2 id="contact-heading">Contact</h2>
+            <noscript>
+                <p class="form-intro">The form needs JavaScript to open your email app. Write to <a href="mailto:psychotherapypulse.m87qg@simplelogin.com">psychotherapypulse.m87qg@simplelogin.com</a> instead.</p>
+            </noscript>
             <p class="form-intro">Send a message with the form below. It opens your email app with the message ready to send, which is useful if you use Outlook, Apple Mail, or another desktop mail app. If you use webmail such as Gmail, <button type="button" class="copy-email" id="copy-email">copy the email address</button> and write to me there.</p>
             <p class="form-status" id="copy-status" role="status" aria-live="polite"></p>
             <form id="contact-form" novalidate>
@@ -331,11 +365,11 @@
             </svg>
             <span class="visually-hidden">Psychotherapy Pulse on Instagram (opens in a new tab)</span>
         </a>
-        <p>&copy; Psychotherapy Pulse. <span id="year"></span>. All rights reserved. Reproduction, scraping, crawling, or use of this content to train artificial intelligence or machine learning models is strictly prohibited without prior written permission from the author.</p>
+        <p>&copy; Psychotherapy Pulse. <span id="year">2026.</span> All rights reserved. Reproduction, scraping, crawling, or use of this content to train artificial intelligence or machine learning models is strictly prohibited without prior written permission from the author.</p>
     </footer>
 
     <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('year').textContent = new Date().getFullYear() + '.';
 
         var navToggle = document.querySelector('.nav-toggle');
         var siteNav = document.getElementById('site-nav');

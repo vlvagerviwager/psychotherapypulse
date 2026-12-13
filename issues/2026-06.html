@@ -12,6 +12,37 @@
     <link rel="icon" type="image/svg+xml" href="../favicon.svg">
     <link rel="apple-touch-icon" href="../favicon.svg">
     <link rel="stylesheet" href="../styles.css">
+    <noscript>
+        <style>
+            .nav-toggle {
+                display: none;
+            }
+
+            .site-nav {
+                display: flex;
+                width: 100%;
+                flex-direction: column;
+                gap: 2px;
+                padding: 6px 0 2px;
+            }
+
+            @media (min-width: 768px) {
+                .site-nav {
+                    width: auto;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 4px;
+                    padding: 0;
+                }
+            }
+
+            #contact > .form-intro,
+            #contact > .form-status,
+            #contact #contact-form {
+                display: none;
+            }
+        </style>
+    </noscript>
 
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://psychotherapypulse.online/issues/2026-06.html">
@@ -174,11 +205,11 @@
             </svg>
             <span class="visually-hidden">Psychotherapy Pulse on Instagram (opens in a new tab)</span>
         </a>
-        <p>&copy; Psychotherapy Pulse. <span id="year"></span>. All rights reserved. Reproduction, scraping, crawling, or use of this content to train artificial intelligence or machine learning models is strictly prohibited without prior written permission from the author.</p>
+        <p>&copy; Psychotherapy Pulse. <span id="year">2026.</span> All rights reserved. Reproduction, scraping, crawling, or use of this content to train artificial intelligence or machine learning models is strictly prohibited without prior written permission from the author.</p>
     </footer>
 
     <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('year').textContent = new Date().getFullYear() + '.';
 
         var navToggle = document.querySelector('.nav-toggle');
         var siteNav = document.getElementById('site-nav');
