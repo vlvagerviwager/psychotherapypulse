@@ -22,4 +22,4 @@ npm install -g http-server && http-server
 4. Update the "Latest issue" section on `index.html`.
 5. Add the new URL to `sitemap.xml` and bump the archive's last-modified date.
 
-The sign-up form posts directly to the Mailchimp list, and the contact form opens the visitor's email app. No build step or server is required.
+The sign-up form is an EmailOctopus embed that posts to EmailOctopus, and the contact form opens the visitor's email app. No build step or server is required.

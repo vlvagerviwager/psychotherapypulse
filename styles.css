@@ -314,45 +314,35 @@ a:hover {
     color: inherit;
 }
 
-/* Sign-up form */
+/* Sign-up form (EmailOctopus embed) */
 
 .signup {
     margin-top: 22px;
 }
 
-.signup-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+.signup [data-form="3ed5beaa-f7dd-11f1-84b1-b920ff7a7f5c"].inline-container {
+    border-radius: var(--radius);
+    border-color: var(--color-border);
 }
 
-.signup-row input[type="email"] {
-    flex: 1 1 220px;
-    min-width: 0;
-    height: 52px;
-    padding: 0 16px;
-    border: 1px solid #857c70;
-    border-radius: 10px;
-    background: var(--color-surface);
-    color: var(--color-text);
-    font-family: inherit;
-    font-size: 1rem;
+.signup [data-form="3ed5beaa-f7dd-11f1-84b1-b920ff7a7f5c"] [eo-block="title"] {
+    display: none;
 }
 
-.signup-row input[type="email"]::placeholder {
-    color: #6b6b6b;
+.signup [data-form="3ed5beaa-f7dd-11f1-84b1-b920ff7a7f5c"] .emailoctopus-form input[type="submit"] {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    border-color: transparent;
+    color: #1a1a1a;
 }
 
-.signup-row .btn {
-    flex: 1 1 auto;
+.signup [data-form="3ed5beaa-f7dd-11f1-84b1-b920ff7a7f5c"] .emailoctopus-form input[type="submit"]:hover {
+    background: linear-gradient(135deg, #ffad33 0%, #e0bc4b 100%);
+    color: #1a1a1a;
 }
 
-.signup-hp {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
+.signup [data-form="3ed5beaa-f7dd-11f1-84b1-b920ff7a7f5c"] .emailoctopus-form input[type="submit"]:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
 }
 
 /* Buttons */
@@ -1053,10 +1043,6 @@ footer p {
         margin-top: 14px;
     }
 
-    .signup-row {
-        gap: 8px;
-    }
-
     .logo {
         height: 38px;
     }
@@ -1092,14 +1078,9 @@ footer p {
         background: rgba(255, 255, 255, 0.1);
     }
 
-    .signup-row input[type="email"],
     #contact input,
     #contact textarea {
         border-color: #8a8a8a;
-    }
-
-    .signup-row input[type="email"]::placeholder {
-        color: #a0a0a0;
     }
 
     #contact input:focus,
